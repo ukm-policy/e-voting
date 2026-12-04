@@ -34,6 +34,8 @@ class StoreCandidateRequest extends FormRequest
     public function rules(): array
     {
         return [
+            'vision' => ['nullable', 'string', 'max:2000'],
+            'mission' => ['nullable', 'string', 'max:5000'],
             'name' => ['required', 'string', 'min:1', 'max:150'],
             'photo' => ['required', 'file', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
         ];
@@ -47,6 +49,10 @@ class StoreCandidateRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'vision.string' => 'Visi harus berupa teks.',
+            'vision.max' => 'Visi maksimal 2.000 karakter.',
+            'mission.string' => 'Misi harus berupa teks.',
+            'mission.max' => 'Misi maksimal 5.000 karakter.',
             'name.required' => 'Nama kandidat wajib diisi.',
             'name.max' => 'Nama kandidat maksimal 150 karakter.',
             'photo.required' => 'Foto kandidat wajib diunggah.',

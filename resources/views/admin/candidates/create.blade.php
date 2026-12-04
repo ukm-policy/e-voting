@@ -56,6 +56,8 @@
                     </div>
                 </div>
 
+                @include('admin.candidates.profile-fields', ['candidate' => null])
+
                 <div class="flex items-center justify-end gap-3 pt-2">
                     <a href="{{ route('admin.candidates.index') }}"
                        class="rounded-xl border border-[#27272A] bg-[#09090B] px-4 py-2 text-sm font-medium text-[#FAFAFA] transition-colors hover:border-[#3F3F46]">

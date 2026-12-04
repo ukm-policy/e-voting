@@ -67,12 +67,13 @@
 
                     <div class="grid gap-6 {{ $candidates->count() === 2 ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' }}">
                         @foreach ($candidates as $candidate)
+                            <article class="flex flex-col rounded-2xl border border-[#27272A] bg-[#18181B] p-2">
                             <button type="button"
                                     data-candidate-card
                                     data-candidate-id="{{ $candidate->id }}"
                                     data-candidate-name="{{ $candidate->name }}"
                                     data-candidate-photo="{{ asset('storage/' . $candidate->photo) }}"
-                                    class="group flex w-full flex-col overflow-hidden rounded-2xl border border-[#27272A] bg-[#18181B] text-left transition-all duration-150 hover:border-[#6366F1] hover:bg-[#18181B]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]">
+                                    class="group flex flex-1 w-full flex-col overflow-hidden rounded-2xl border border-[#27272A] bg-[#18181B] text-left transition-all duration-150 hover:border-[#6366F1] hover:bg-[#18181B]/90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#818CF8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]">
                                 <div class="aspect-[4/5] w-full overflow-hidden bg-[#09090B]">
                                     <img src="{{ asset('storage/' . $candidate->photo) }}"
                                          alt="{{ $candidate->name }}"
@@ -87,6 +88,34 @@
                                     </span>
                                 </div>
                             </button>
+                            <div class="min-h-14 p-2">
+                                @if (filled($candidate->vision) || filled($candidate->mission))
+                                    <button type="button" data-profile-open="profile-{{ $candidate->id }}" aria-haspopup="dialog"
+                                            class="w-full rounded-xl border border-[#3F3F46] px-4 py-2.5 text-sm font-medium text-[#FAFAFA] hover:border-[#818CF8] focus-visible:ring-2 focus-visible:ring-[#818CF8]">
+                                        Lihat Visi &amp; Misi
+                                    </button>
+                                    <dialog id="profile-{{ $candidate->id }}" data-profile-dialog aria-labelledby="profile-title-{{ $candidate->id }}"
+                                            class="fixed inset-0 m-auto max-h-[85vh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-2xl border border-[#3F3F46] bg-[#18181B] p-6 text-[#FAFAFA] shadow-2xl backdrop:bg-black/80">
+                                        <div class="mb-5 flex items-center gap-4">
+                                            <img src="{{ asset('storage/' . $candidate->photo) }}" alt="{{ $candidate->name }}" class="h-24 w-20 rounded-lg object-cover">
+                                            <div class="min-w-0">
+                                                <h2 id="profile-title-{{ $candidate->id }}" class="text-xl font-semibold break-words">{{ $candidate->name }}</h2>
+                                                <p class="text-sm text-[#A1A1AA]">Visi &amp; Misi Kandidat</p>
+                                            </div>
+                                        </div>
+                                        <section class="mb-5">
+                                            <h3 class="mb-2 font-semibold text-[#A5B4FC]">Visi</h3>
+                                            <p class="whitespace-pre-wrap break-words text-sm leading-relaxed">{{ filled($candidate->vision) ? $candidate->vision : 'Belum diisi.' }}</p>
+                                        </section>
+                                        <section class="mb-5">
+                                            <h3 class="mb-2 font-semibold text-[#A5B4FC]">Misi</h3>
+                                            <p class="whitespace-pre-wrap break-words text-sm leading-relaxed">{{ filled($candidate->mission) ? $candidate->mission : 'Belum diisi.' }}</p>
+                                        </section>
+                                        <button type="button" data-profile-close autofocus class="w-full rounded-xl border border-[#3F3F46] px-4 py-3 text-sm font-semibold focus-visible:ring-2 focus-visible:ring-[#818CF8]">Tutup</button>
+                                    </dialog>
+                                @endif
+                            </div>
+                            </article>
                         @endforeach
                     </div>
                 </div>

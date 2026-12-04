@@ -142,18 +142,19 @@ class VotingService
      *
      * @throws VotingRuleException
      */
-    public function createCandidate(string $name, UploadedFile $photo): Candidate
+    public function createCandidate(string $name, UploadedFile $photo, array $profile = []): Candidate
     {
         $newPhotoPath = $this->storePhoto($photo);
 
         try {
-            return DB::transaction(function () use ($name, $newPhotoPath): Candidate {
+            return DB::transaction(function () use ($name, $newPhotoPath, $profile): Candidate {
                 $setting = $this->lockSetting();
                 $this->ensureRosterUnlocked($setting);
 
                 $candidate = Candidate::query()->create([
                     'name' => trim($name),
                     'photo' => $newPhotoPath,
+                    ...array_intersect_key($profile, array_flip(['vision', 'mission'])),
                 ]);
 
                 $setting->increment('ballot_epoch');
@@ -172,19 +173,19 @@ class VotingService
      *
      * @throws VotingRuleException
      */
-    public function updateCandidate(Candidate $candidate, string $name, ?UploadedFile $photo = null): Candidate
+    public function updateCandidate(Candidate $candidate, string $name, ?UploadedFile $photo = null, array $profile = []): Candidate
     {
         $newPhotoPath = $photo !== null ? $this->storePhoto($photo) : null;
         $oldPhotoPath = $candidate->photo;
 
         try {
-            $updatedCandidate = DB::transaction(function () use ($candidate, $name, $newPhotoPath): Candidate {
+            $updatedCandidate = DB::transaction(function () use ($candidate, $name, $newPhotoPath, $profile): Candidate {
                 $setting = $this->lockSetting();
                 $this->ensureRosterUnlocked($setting);
 
                 $lockedCandidate = Candidate::query()->whereKey($candidate->id)->lockForUpdate()->firstOrFail();
 
-                $attributes = ['name' => trim($name)];
+                $attributes = ['name' => trim($name), ...array_intersect_key($profile, array_flip(['vision', 'mission']))];
                 if ($newPhotoPath !== null) {
                     $attributes['photo'] = $newPhotoPath;
                 }

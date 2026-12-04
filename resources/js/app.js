@@ -336,7 +336,32 @@ function initVotingKiosk() {
     });
 }
 
+function initCandidateProfiles() {
+    document.querySelectorAll('[data-profile-counter]').forEach((input) => {
+        const counter = document.getElementById(input.dataset.profileCounter);
+        if (!counter) return;
+        const update = () => { counter.textContent = `${input.value.length} / ${input.maxLength}`; };
+        input.addEventListener('input', update);
+        update();
+    });
+
+    document.querySelectorAll('[data-profile-open]').forEach((trigger) => {
+        const dialog = document.getElementById(trigger.dataset.profileOpen);
+        if (!(dialog instanceof HTMLDialogElement)) return;
+        const close = dialog.querySelector('[data-profile-close]');
+        trigger.addEventListener('click', () => {
+            if (!dialog.open) {
+                dialog.showModal();
+                close?.focus();
+            }
+        });
+        close?.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('close', () => trigger.focus());
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initCandidateProfiles();
     initVotesChart();
     initPhotoPreview();
     initVotingKiosk();

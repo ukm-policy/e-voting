@@ -140,3 +140,8 @@ Get-Content backup_evoting.sql | mysql -u root evoting_db
   ```powershell
   php artisan test
   ```
+
+
+## Patch 01 — Visi dan Misi
+
+Jalankan `php artisan migrate` dan `npm run build` setelah menyalin patch. Visi dan misi dapat diisi melalui tambah/edit kandidat ketika roster tidak terkunci. Pemilih membuka detail melalui tombol Lihat Visi & Misi tanpa memberikan suara.

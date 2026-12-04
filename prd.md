@@ -449,3 +449,11 @@ Jalankan satu prompt pada satu waktu. Simpan PRD di root repository. Setelah set
 ## 19. Keputusan teknis tambahan
 
 Default yang ditetapkan untuk memperjelas implementasi: minimum dua kandidat, status awal ditutup, roster dikunci sejak suara pertama hingga reset, UUID request dan ballot_epoch, foto maksimal 2 MB, redirect 3 detik, hasil diperbarui saat dashboard dimuat, dan empat fase pengembangan. Ini bukan tambahan fitur untuk pemilih; keputusan tersebut menjaga integritas dan kesederhanaan sistem. Tidak ada jaminan satu orang satu suara secara otomatis karena tidak ada autentikasi atau identifikasi pemilih.
+
+
+## Patch 01 — Visi dan Misi Kandidat
+
+- Visi (maks. 2.000 karakter) dan misi (maks. 5.000 karakter) opsional, plain text, tersimpan di MySQL.
+- Admin mengelola melalui form kandidat dengan roster lock yang sama.
+- Pemilih melihat detail melalui dialog terpisah; tidak mengirim suara. Kandidat tanpa profil tetap dapat dipilih.
+- Pertahankan idempotensi, ballot_epoch, aset lokal, dan kerahasiaan hasil.

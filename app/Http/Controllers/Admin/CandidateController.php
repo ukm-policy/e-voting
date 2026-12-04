@@ -58,7 +58,8 @@ class CandidateController extends Controller
         try {
             $this->votingService->createCandidate(
                 (string) $request->validated('name'),
-                $request->file('photo')
+                $request->file('photo'),
+                $request->safe()->only(['vision', 'mission'])
             );
         } catch (VotingRuleException $e) {
             return redirect()
@@ -96,7 +97,8 @@ class CandidateController extends Controller
             $this->votingService->updateCandidate(
                 $candidate,
                 (string) $request->validated('name'),
-                $request->file('photo')
+                $request->file('photo'),
+                $request->safe()->only(['vision', 'mission'])
             );
         } catch (VotingRuleException $e) {
             return redirect()

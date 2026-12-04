@@ -185,3 +185,8 @@ Seluruh 4 fase implementasi (**Phase 1–4**) telah selesai. Aplikasi siap digun
 ### Blocker / Catatan
 
 - Tidak ada blocker teknis.
+
+
+## Patch 01 — Visi dan Misi Kandidat
+
+Source patch dibuat dari e-voting-main.zip: migration tambahan, validasi, penyimpanan dalam transaksi roster lock, form admin, dialog publik, dan feature test baru. Status: menunggu pemasangan, build Vite, PHPUnit dan UAT di lingkungan pengguna.

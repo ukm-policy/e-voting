@@ -25,7 +25,7 @@ class VoteController extends Controller
     {
         $setting = Setting::current();
         $candidates = $setting->is_voting_open
-            ? Candidate::query()->orderBy('id')->get(['id', 'name', 'photo'])
+            ? Candidate::query()->orderBy('id')->get(['id', 'name', 'photo', 'vision', 'mission'])
             : collect();
 
         return view('voting.index', [
